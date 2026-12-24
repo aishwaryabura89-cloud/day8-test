@@ -3,8 +3,6 @@ import java.util.Arrays;
 
 public class PartA {
 
-    // Example slab rates; replace with the assessment's
-    // actual specified rates if they differ.
     static double calculateBill(int units) {
 
         if (units < 0) {
@@ -13,18 +11,19 @@ public class PartA {
 
         double bill = 0;
 
-        if (units <= 100) {
-            bill = 0;
-        } else if (units <= 200) {
-            bill = (units - 100) * 2.25;
-        } else if (units <= 300) {
-            bill = 100 * 2.25 + (units - 200) * 3.50;
-        } else if (units <= 400) {
-            bill = 100 * 2.25 + 100 * 3.50
-                    + (units - 300) * 5.00;
-        } else {
-            bill = 100 * 2.25 + 100 * 3.50
-                    + 100 * 5.00 + (units - 400) * 6.00;
+        // First 100 units are free.
+        if (units > 100) {
+            bill += Math.min(units - 100, 100) * 2.25;
+        }
+
+        // 201 to 400 units: Rs 4.50 per unit.
+        if (units > 200) {
+            bill += Math.min(units - 200, 200) * 4.50;
+        }
+
+        // Above 400 units: Rs 6.00 per unit.
+        if (units > 400) {
+            bill += (units - 400) * 6.00;
         }
 
         return bill;
@@ -41,13 +40,13 @@ public class PartA {
                 double bill = calculateBill(units);
 
                 System.out.printf(
-                        "Units: %d | Bill: %.2f%n",
+                        "%d units -> Rs %.1f%n",
                         units, bill
                 );
 
             } catch (IllegalArgumentException e) {
                 System.out.println(
-                        "Units: " + units + " | " + e.getMessage()
+                        units + " units -> " + e.getMessage()
                 );
             }
         }
@@ -62,6 +61,7 @@ public class PartA {
         int sum = 0;
 
         for (int mark : marks) {
+
             if (mark > highest) {
                 highest = mark;
             }
@@ -83,22 +83,13 @@ public class PartA {
             }
         }
 
+        // Find the second-highest distinct mark.
         int secondHighest = Integer.MIN_VALUE;
 
         for (int mark : marks) {
             if (mark < highest && mark > secondHighest) {
                 secondHighest = mark;
             }
-        }
-
-        int[] reversed = marks.clone();
-
-        for (int i = 0; i < reversed.length / 2; i++) {
-            int temp = reversed[i];
-
-            reversed[i] = reversed[reversed.length - 1 - i];
-
-            reversed[reversed.length - 1 - i] = temp;
         }
 
         System.out.println("\nMARKS ARRAY OPERATIONS");
@@ -109,7 +100,18 @@ public class PartA {
         System.out.printf("Average: %.2f%n", average);
         System.out.println("Above average: " + aboveAverage);
         System.out.println("Second highest: " + secondHighest);
-        System.out.println("Reverse: " + Arrays.toString(reversed));
+
+        // Reverse the original array in place.
+        for (int i = 0; i < marks.length / 2; i++) {
+
+            int temp = marks[i];
+
+            marks[i] = marks[marks.length - 1 - i];
+
+            marks[marks.length - 1 - i] = temp;
+        }
+
+        System.out.println("Reversed: " + Arrays.toString(marks));
     }
 
     public static void main(String[] args) {
@@ -119,4 +121,3 @@ public class PartA {
         marksOperations();
     }
 }
-
