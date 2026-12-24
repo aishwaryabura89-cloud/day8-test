@@ -3,151 +3,135 @@ public class Part1 {
 
     public static void main(String[] args) {
 
-        System.out.println("===== Q1: STRING POOL =====");
+        System.out.println("===== Q1 =====");
         q1();
 
-        System.out.println("\n===== Q2: INTEGER DIVISION =====");
+        System.out.println("\n===== Q2 =====");
         q2();
 
-        System.out.println("\n===== Q3: REFERENCE VARIABLES =====");
+        System.out.println("\n===== Q3 =====");
         q3();
 
-        System.out.println("\n===== Q4: TRY CATCH FINALLY =====");
-        q4();
+        System.out.println("\n===== Q4 =====");
+        System.out.println(check());
 
-        System.out.println("\n===== Q5: EXCEPTION PROPAGATION =====");
+        System.out.println("\n===== Q5 =====");
         q5();
 
-        System.out.println("\n===== Q6: EXCEPTION TYPES =====");
-        q6();
-
-        System.out.println("\n===== Q7: POLYMORPHISM =====");
+        System.out.println("\n===== Q7 =====");
         q7();
     }
 
-    // Q1
+    // Q1: Same word, same object?
     static void q1() {
-        String a = "Java";
-        String b = "Java";
-        String c = new String("Java");
+        String s1 = "java";
+        String s2 = "java";
+        String s3 = new String("java");
 
-        System.out.println(a == b);
-        System.out.println(a == c);
-        System.out.println(a.equals(c));
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+        System.out.println(s1.equals(s3));
     }
 
-    // Q2
+    // Q2: The missing half
     static void q2() {
-        int result = 5 / 2;
-        double result2 = (double) 5 / 2;
+        int total = 7;
+        int count = 2;
 
-        System.out.println(result);
-        System.out.println(result2);
+        double average = total / count;
+        System.out.println(average);
+
+        // Corrected expression
+        average = (double) total / count;
+        System.out.println(average);
     }
 
-    // Q3
-    static class Box {
-        int value;
+    // Q3: Two labels, one object
+    static class Account {
+        int balance;
     }
 
     static void q3() {
-        Box first = new Box();
-        first.value = 500;
+        Account x = new Account();
+        x.balance = 100;
 
-        Box second = first;
+        Account y = x;
+        y.balance = 500;
 
-        System.out.println(first.value);
-        System.out.println(second.value);
+        System.out.println(x.balance);
 
-        second.value = 700;
+        y = new Account();
+        y.balance = 1;
 
-        System.out.println(first.value);
+        System.out.println(x.balance);
     }
 
-    // Q4
-    static void q4() {
+    // Q4: Who speaks last?
+    static int check() {
         try {
             System.out.println("A");
-            int result = 10 / 0;
+            return 1;
+        } catch (Exception e) {
             System.out.println("B");
-        } catch (ArithmeticException e) {
-            System.out.println("C");
+            return 2;
         } finally {
-            System.out.println("1");
+            System.out.println("C");
         }
     }
 
-    // Q5
-    static void method3() {
-        throw new ArithmeticException("Exception in method3");
+    // Q5: The exception climbs
+    static void level3() {
+        System.out.println("L3 start");
+        int x = 5 / 0;
+        System.out.println("L3 end");
     }
 
-    static void method2() {
-        method3();
-    }
-
-    static void method1() {
-        method2();
+    static void level2() {
+        System.out.println("L2 start");
+        level3();
+        System.out.println("L2 end");
     }
 
     static void q5() {
         try {
-            method1();
-            System.out.println("After method1");
+            level2();
         } catch (ArithmeticException e) {
-            System.out.println("Exception caught in main");
+            System.out.println("Caught in main");
         }
+
+        System.out.println("Done");
     }
 
-    // Q6
-    static void q6() {
-
-        // Unchecked exception
-        try {
-            int result = 10 / 0;
-        } catch (ArithmeticException e) {
-            System.out.println("Unchecked exception caught");
-        }
-
-        // Checked exception
-        try {
-            Thread.sleep(100);
-            System.out.println("Checked exception example completed");
-        } catch (InterruptedException e) {
-            System.out.println("Interrupted exception caught");
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    // Q7
+    // Q7: The label decides
     static class Animal {
-        void sound() {
-            System.out.println("Animal sound");
+        String sound() {
+            return "...";
         }
     }
 
     static class Dog extends Animal {
         @Override
-        void sound() {
-            System.out.println("Woof");
+        String sound() {
+            return "Woof";
         }
 
         void fetch() {
-            System.out.println("Dog is fetching");
+            System.out.println("Fetching!");
         }
     }
 
     static void q7() {
-        Animal animal = new Dog();
+        Animal a = new Dog();
 
-        animal.sound();
+        System.out.println(a.sound());
 
-        // animal.fetch();
-        // Compilation error: fetch() is not available
-        // through the Animal reference.
+        // This line does NOT compile:
+        // a.fetch();
 
-        Dog dog = (Dog) animal;
-        dog.fetch();
+        // Safe way to call fetch:
+        if (a instanceof Dog) {
+            Dog dog = (Dog) a;
+            dog.fetch();
+        }
     }
 }
-
