@@ -1,42 +1,31 @@
 
 public abstract class Ticket {
 
-    protected Customer customer;
-    protected int seatNumber;
-    protected double price;
+    private final int seatNumber;
+    private final Customer customer;
 
-    public Ticket(
-            Customer customer,
-            int seatNumber,
-            double price) {
-
+    public Ticket(Customer customer, int seatNumber) {
         this.customer = customer;
         this.seatNumber = seatNumber;
-        this.price = price;
-    }
-
-    public Customer getCustomer() {
-        return customer;
     }
 
     public int getSeatNumber() {
         return seatNumber;
     }
 
-    public double getPrice() {
-        return price;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public abstract double calculatePrice();
+    public abstract double price();
 
-    public void displayTicket() {
+    public abstract String type();
 
-        System.out.println("Customer: " + customer.getName());
-        System.out.println("Seat: " + seatNumber);
-        System.out.printf(
-                "Ticket Price: %.2f%n",
-                calculatePrice()
-        );
+    @Override
+    public String toString() {
+        return "Seat " + seatNumber
+                + " | " + type()
+                + " | Rs " + price()
+                + " | " + customer.getName();
     }
 }
-

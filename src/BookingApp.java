@@ -3,86 +3,56 @@ public class BookingApp {
 
     public static void main(String[] args) {
 
-        System.out.println("===== MOVIE TICKET BOOKING SYSTEM =====");
+        Customer asha = new Customer("Asha", "9876543210");
+        Customer ashaAgain = new Customer("Asha", "9876543210");
 
-        Show show = new Show("Java: The Movie");
+        Customer ravi = new Customer("Ravi", "9876543211");
+        Customer meena = new Customer("Meena", "9876543212");
+
+        System.out.println("asha == ashaAgain: "
+                + (asha == ashaAgain));
+
+        System.out.println("asha.equals(ashaAgain): "
+                + asha.equals(ashaAgain));
+
+        Show show = new Show();
+
+        tryBooking(show, new RegularTicket(ravi, 1));
+        tryBooking(show, new PremiumTicket(asha, 2));
+        tryBooking(show, new ReclinerTicket(asha, 3));
+        tryBooking(show, new StudentTicket(meena, 4));
+
+        tryBooking(show, new RegularTicket(ravi, 2));
+        tryBooking(show, new RegularTicket(ravi, 15));
+
+        System.out.println("Total collection: Rs "
+                + show.totalCollection());
+
+        System.out.println("Asha's tickets: "
+                + show.ticketsFor(asha).size());
 
         try {
+            Customer invalid = new Customer("Test", "12345");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid customer: "
+                    + e.getMessage());
+        }
+    }
 
-            Customer c1 = new Customer("Aishu", "9876543210");
-            Customer c2 = new Customer("Rahul", "9876543211");
-            Customer c3 = new Customer("Priya", "9876543212");
+    static void tryBooking(Show show, Ticket ticket) {
 
-            System.out.println("\nMovie: " + show.getMovieName());
+        try {
+            show.book(ticket);
 
-            show.displayAvailableSeats();
+        } catch (SeatAlreadyBookedException |
+                 InvalidSeatException e) {
 
-            // Regular ticket
-            Ticket t1 = new RegularTicket(c1, 1);
-            show.bookTicket(t1);
+            System.out.println("Booking failed: "
+                    + e.getMessage());
 
-            // Premium ticket
-            Ticket t2 = new PremiumTicket(c2, 2);
-            show.bookTicket(t2);
-
-            // Student ticket
-            Ticket t3 = new StudentTicket(c3, 3);
-            show.bookTicket(t3);
-
-            System.out.println("\nSuccessful bookings:");
-
-            show.displayBookings();
-
-            System.out.printf(
-                    "Total collection: %.2f%n",
-                    show.getTotalCollection()
-            );
-
-            show.displayAvailableSeats();
-
-            // Attempt to book an already booked seat
-            System.out.println("\nTesting unavailable seat:");
-
-            try {
-                Ticket duplicate = new RegularTicket(c1, 1);
-                show.bookTicket(duplicate);
-
-            } catch (SeatUnavailableException |
-                     InvalidSeatException e) {
-
-                System.out.println(e.getMessage());
-            }
-
-            // Attempt invalid seat
-            System.out.println("\nTesting invalid seat:");
-
-            try {
-                Ticket invalid = new RegularTicket(c1, 15);
-                show.bookTicket(invalid);
-
-            } catch (SeatUnavailableException |
-                     InvalidSeatException e) {
-
-                System.out.println(e.getMessage());
-            }
-
-            // Invalid phone number
-            System.out.println("\nTesting invalid phone:");
-
-            try {
-                Customer invalidCustomer =
-                        new Customer("Test", "12345");
-
-            } catch (InvalidPhoneException e) {
-
-                System.out.println(e.getMessage());
-            }
-
-        } catch (InvalidPhoneException |
-                 InvalidSeatException |
-                 SeatUnavailableException e) {
-
-            System.out.println("Booking error: " + e.getMessage());
+        } finally {
+            System.out.println("Seats left: "
+                    + show.availableSeats());
         }
     }
 }

@@ -2,11 +2,17 @@
 public class PremiumTicket extends Ticket {
 
     public PremiumTicket(Customer customer, int seatNumber) {
-        super(customer, seatNumber, 300.0);
+        super(customer, seatNumber);
     }
 
     @Override
-    public double calculatePrice() {
-        return price;
+    public double price() {
+        return 250.0;
+    }
+
+    @Override
+    public String type() {
+        return "Premium";
     }
 }
+

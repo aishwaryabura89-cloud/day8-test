@@ -1,22 +1,16 @@
-Import java.util.Objects;
+
+import java.util.Objects;
 
 public class Customer {
 
-    private String name;
-    private String phone;
+    private final String name;
+    private final String phone;
 
-    public Customer(String name, String phone)
-            throws InvalidPhoneException {
+    public Customer(String name, String phone) {
 
-        if (name == null || name.trim().isEmpty()) {
+        if (phone == null || phone.length() != 10) {
             throw new IllegalArgumentException(
-                    "Customer name cannot be empty"
-            );
-        }
-
-        if (phone == null || !phone.matches("[0-9]{10}")) {
-            throw new InvalidPhoneException(
-                    "Phone number must contain exactly 10 digits"
+                    "Phone must have 10 digits"
             );
         }
 
@@ -51,10 +45,5 @@ public class Customer {
     @Override
     public int hashCode() {
         return Objects.hash(phone);
-    }
-
-    @Override
-    public String toString() {
-        return name + " (" + phone + ")";
     }
 }

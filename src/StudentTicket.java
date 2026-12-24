@@ -1,18 +1,22 @@
 
-public class StudentTicket extends Ticket implements Discountable {
+public class StudentTicket extends RegularTicket implements Discountable {
 
     public StudentTicket(Customer customer, int seatNumber) {
-        super(customer, seatNumber, 150.0);
+        super(customer, seatNumber);
     }
 
     @Override
-    public double getDiscount() {
-        return 0.20;
+    public double discountPercent() {
+        return 20.0;
     }
 
     @Override
-    public double calculatePrice() {
-        return price - (price * getDiscount());
+    public double price() {
+        return applyDiscount(super.price());
+    }
+
+    @Override
+    public String type() {
+        return "Student";
     }
 }
-

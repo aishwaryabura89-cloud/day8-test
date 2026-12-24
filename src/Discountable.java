@@ -1,4 +1,11 @@
-package PACKAGE_NAME;
 
-public class Discountable {
+public interface Discountable {
+
+    double discountPercent();
+
+    default double applyDiscount(double price) {
+        return price * (1 - discountPercent() / 100.0);
+    }
 }
+
+
